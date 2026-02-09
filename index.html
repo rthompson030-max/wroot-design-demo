@@ -1,6 +1,6 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MANNING ELLIOTT | High-End Architectural Design</title>
+<title>Wroot Design | Sensory Architecture</title>
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -19,25 +19,27 @@
 --font-display: 'Syncopate', sans-serif;
 --font-body: 'Manrope', sans-serif;
 }
+html {
+  /* Enable smooth native scrolling */
+  scroll-behavior: smooth;
+}
 body {
 background-color: var(--c-bg);
 color: var(--c-dark);
 font-family: var(--font-body);
 margin: 0;
-overflow-x: hidden;
+overflow: auto;
+-webkit-overflow-scrolling: touch;
 cursor: auto;
 opacity: 0; /* JS fade in */
 }
-/* --- LAYOUT UTILS --- */
 .wrapper {
 position: relative;
 z-index: 10;
 background-color: var(--c-bg);
-/* The margin ensures we can scroll "past" the content to reveal the footer */
 margin-bottom: 100vh;
 box-shadow: 0 50px 100px rgba(0,0,0,0.5);
 }
-/* --- TEXT REVEAL UTILS --- */
 .word-wrap {
 display: inline-block;
 overflow: hidden;
@@ -48,7 +50,6 @@ padding-bottom: 0.1em;
 display: inline-block;
 transform: translateY(110%);
 }
-/* --- PRELOADER --- */
 .loader {
 position: fixed;
 inset: 0;
@@ -72,7 +73,6 @@ height: 4px;
 background: #fff;
 width: 0%;
 }
-/* --- CARD STACK SECTION --- */
 .stack-section {
 padding: 10vh 0;
 background: var(--c-dark);
@@ -88,7 +88,7 @@ padding-bottom: 10vh;
 }
 .card-item {
 position: sticky;
-top: 10vh; /* Cards stick here */
+top: 10vh;
 height: 80vh;
 width: 100%;
 display: flex;
@@ -130,14 +130,12 @@ transition: transform 1.5s ease;
 .card-inner:hover .card-img {
 transform: scale(1.1);
 }
-/* Mobile adjustment */
 @media (max-width: 768px) {
 .card-inner { grid-template-columns: 1fr; }
 .card-item { top: 5vh; height: 85vh; }
 .card-img-wrap { height: 50%; order: -1; }
 .card-content { padding: 2rem; }
 }
-/* --- FOOTER REVEAL --- */
 .footer-sticky {
 position: fixed;
 bottom: 0;
@@ -152,9 +150,7 @@ flex-direction: column;
 justify-content: center;
 align-items: center;
 }
-/* --- TYPOGRAPHY --- */
 .display { font-family: var(--font-display); }
-/* --- NOISE --- */
 .noise-overlay {
 position: fixed;
 inset: 0;
@@ -162,6 +158,104 @@ pointer-events: none;
 z-index: 9000;
 opacity: 0.05;
 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+}
+/* --- HERO SECTION OVERLAY --- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2071&auto=format&fit=crop') center center/cover no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+/* --- CUSTOM: HERO TYPOGRAPHY & CENTER STACK --- */
+.hero-brand {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300 !important;
+  font-size: 3rem !important;
+  letter-spacing: 2px;
+  color: #fff;
+  opacity: 1;
+  margin-bottom: 2.5rem;
+  margin-top: 0;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+}
+.hero-heading {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300 !important;
+  color: #fff;
+  opacity: 1;
+  font-size: 1.5rem !important;
+  line-height: 1.33;
+  letter-spacing: 2px;
+  max-width: 700px;
+  margin: 0 auto;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: 300 !important; /* ENFORCES LIGHTNESS */
+}
+.hero-sub {
+  font-style: italic;
+  font-weight: 300 !important;
+  color: #fff;
+  opacity: 0.90;
+  margin-top: 2.5rem;
+  text-align: center;
+  letter-spacing: 2px;
+  font-weight: 300 !important;
+}
+/* --- NAV LOGO STYLE --- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-body), sans-serif;
+  font-size: 17px;
+  font-weight: 300;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  letter-spacing: 0.01em;
+  margin-right: 22px;
+  white-space: nowrap;
+  height: 100%;
+}
+@media (max-width: 768px) {
+  .nav-logo {
+    font-size: 15px;
+    margin-right: 8px;
+  }
+}
+/* --- NAV BAR STYLE: Ensure crisp layout and vertical centering --- */
+nav {
+  background: transparent;
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+/* --- NAV LINKS STYLE (BRIGHT, CRISP, ELEGANT) --- */
+/* --- NAV LINKS STYLE (BRIGHT, CRISP, ELEGANT) --- */
+nav .nav-link {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  transition: color 0.3s, opacity 0.2s;
+  font-weight: 400 !important;
+  font-family: var(--font-body), sans-serif;
+  letter-spacing: 0.11em;
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: left;
+}
+nav .nav-link:hover {
+  color: #ffffff;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style></head>
 <body class="">
@@ -171,17 +265,19 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
 
     <!-- PRELOADER -->
     <div class="loader">
-        <div class="loader-text">MANNING ELLIOTT</div>
+        <div class="loader-text">Wroot Design</div>
         <div class="loader-bar"></div>
     </div>
 
     <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference text-white">
-        <div class="display font-bold text-xl tracking-tighter"><a href="#home" class="home-link">MANNING ELLIOTT</a></div>
-        <div class="hidden md:flex gap-10 text-xs uppercase tracking-widest">
-            <a href="#work" class="nav-link hover:text-gray-300 transition-colors">Work</a>
-            <a href="#studio" class="nav-link hover:text-gray-300 transition-colors">Studio</a>
-            <a href="#contact" class="nav-link hover:text-gray-300 transition-colors">Contact</a>
+    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference text-white" style="background:transparent;display:flex;flex-direction:row;align-items:center;justify-content:space-between;">
+        <div class="nav-logo" style="color:#fff;opacity:1;font-size:17px;font-weight:300;display:flex;align-items:center;height:100%;">
+          <a href="#home" style="color:#fff !important; text-decoration:none;">Wroot Design Ltd &ndash; Chartered Architects</a>
+        </div>
+        <div class="hidden md:flex gap-10 text-xs uppercase tracking-widest items-center">
+            <a href="#work" class="nav-link hover:text-white transition-colors" style="color:#fff;opacity:1;font-weight:300;">Work</a>
+            <a href="#studio" class="nav-link hover:text-white transition-colors" style="color:#fff;opacity:1;font-weight:300;">Studio</a>
+            <a href="#contact" class="nav-link hover:text-white transition-colors" style="color:#fff;opacity:1;font-weight:300;">Contact</a>
         </div>
         <div class="md:hidden">MENU</div>
     </nav>
@@ -190,34 +286,40 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
     <div class="wrapper">
         
         <!-- HERO -->
-        <section id="home" class="h-screen relative flex items-center justify-center overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover brightness-75 hero-img" alt="Hero">
-            <!-- Added mix-blend-difference to the parent container so ALL text inverts -->
-            <div class="relative z-10 text-center text-white mix-blend-difference">
-                <h1 class="display text-[12vw] leading-none hero-text overflow-hidden">
-                    <span class="block translate-y-full">MANNING</span>
-                </h1>
-                <h1 class="display text-[12vw] leading-none hero-text overflow-hidden">
-                    <span class="block translate-y-full">ELLIOTT</span>
-                </h1>
-                <!-- Subtitle now inverts correctly -->
-                <p class="mt-8 text-sm uppercase tracking-[0.5em] opacity-0 hero-fade mix-blend-difference">High-End Architectural Design for Discerning Clients</p>
+        <section id="home"
+          class="h-screen relative flex items-center justify-center overflow-hidden transition-all duration-300 pb-[100px]">
+            <div class="hero-bg"></div>
+            <div class="relative z-10 w-full h-full flex flex-col items-center justify-center text-center"
+                style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;">
+                <div class="flex flex-col items-center justify-center h-full min-h-[26rem] w-full absolute inset-0 z-10 pointer-events-none"
+                    style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;">
+                    <div class="hero-brand">Wroot Design</div>
+                    <!-- SIGNIFICANTLY REDUCED HEADING FONT SIZE -->
+                    <h1 class="display hero-text overflow-hidden hero-heading"
+                        style="font-weight:300;text-align:center;">
+                        Architecture that engages the senses and respects the environment.
+                    </h1>
+                    <p class="mt-10 text-base md:text-lg font-light opacity-0 hero-fade hero-sub"
+                        style="font-style:italic;font-weight:300;text-align:center;">
+                        Bespoke design led by Fiona Wroot.
+                    </p>
+                </div>
             </div>
         </section>
 
         <!-- INTRO (Text Reveal) -->
         <section id="studio" class="py-32 px-6 md:px-20 grid md:grid-cols-2 gap-16 max-w-[1800px] mx-auto bg-[var(--c-bg)]">
             <div>
-                <h2 class="display text-4xl md:text-5xl leading-tight split-animate">
-                    MANNING <br><span class="text-[var(--c-accent)]">ELLIOTT</span>
+                <h2 class="display text-4xl md:text-5xl leading-tight split-animate" style="font-weight:300;">
+                    WROOT <br><span class="text-[var(--c-accent)]">DESIGN</span>
                 </h2>
             </div>
-            <div class="text-xl font-light leading-relaxed text-gray-700">
-                <p class="mb-8 split-animate text-center">
+            <div class="text-xl font-light leading-relaxed text-gray-700" style="font-weight:300;">
+                <p class="mb-8 split-animate text-center" style="font-weight:300;">
                     We specialise in creating bespoke, forward-thinking, sustainable architecture that exceeds the expectations of our clients. We create architecture that inspires and captivates. We promote economic and environmentally sustainable ideas and drive innovation. Our designs evolve through observation, careful thought, and discussion with our clients and reflect the context in which they reside. We take great pride in working in partnership with our clients and we look forward to working with you on your next project.
                 </p>
                 <div class="h-px w-full bg-black/10 my-8"></div>
-                <div class="flex gap-12 text-sm uppercase tracking-widest split-animate">
+                <div class="flex gap-12 text-sm uppercase tracking-widest split-animate" style="font-weight:300;">
                     <div>Est. 1988</div>
                     <div>London / Tokyo</div>
                 </div>
@@ -227,8 +329,8 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
         <!-- CARD STACK SECTION (RECENT WORKS) -->
         <section id="work" class="stack-section">
             <div class="text-center mb-20 px-6">
-                <div class="text-xs uppercase tracking-widest mb-4 opacity-50">Selected Works</div>
-                <h2 class="display text-5xl md:text-7xl">MANNING ELLIOTT</h2>
+                <div class="text-xs uppercase tracking-widest mb-4 opacity-50" style="font-weight:300;">Selected Works</div>
+                <h2 class="display text-5xl md:text-7xl" style="font-weight:300;">WROOT DESIGN</h2>
             </div>
 
             <div class="stack-container">
@@ -238,14 +340,14 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
                     <div class="card-inner">
                         <div class="card-content">
                             <div>
-                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30">01</div>
-                                <h3 class="text-3xl font-bold">THE VAULT RESIDENCE</h3>
-                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest">Kyoto, Japan</p>
+                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30" style="font-weight:300;">01</div>
+                                <h3 class="text-3xl font-bold" style="font-weight:300;">THE VAULT RESIDENCE</h3>
+                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest" style="font-weight:300;">Kyoto, Japan</p>
                             </div>
-                            <div class="text-gray-400 font-light">
+                            <div class="text-gray-400 font-light" style="font-weight:300;">
                                 An exclusive concrete home reimagining serenity and volume for a private client. Celebrating negative space and poetic daylight.
                             </div>
-                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors">View Project</button>
+                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors" style="font-weight:300;">View Project</button>
                         </div>
                         <div class="card-img-wrap">
                             <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0dccab47-16b0-4716-9e1a-b97f124e3031_1600w.webp" class="card-img object-cover w-full h-auto" alt="Project 1">
@@ -258,14 +360,14 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
                     <div class="card-inner">
                         <div class="card-content">
                             <div>
-                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30">02</div>
-                                <h3 class="text-3xl font-bold">THE COURTYARD HOUSE</h3>
-                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest">Berlin, Germany</p>
+                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30" style="font-weight:300;">02</div>
+                                <h3 class="text-3xl font-bold" style="font-weight:300;">THE COURTYARD HOUSE</h3>
+                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest" style="font-weight:300;">Berlin, Germany</p>
                             </div>
-                            <div class="text-gray-400 font-light">
+                            <div class="text-gray-400 font-light" style="font-weight:300;">
                                 Adaptive reuse of a historic structure, converted into a tranquil urban oasis with layered greenery.
                             </div>
-                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors">View Project</button>
+                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors" style="font-weight:300;">View Project</button>
                         </div>
                         <div class="card-img-wrap">
                             <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/952269bf-60f5-48dc-afce-13953bead1eb_1600w.webp" class="card-img object-cover w-full h-auto" alt="Project 2">
@@ -278,14 +380,14 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
                     <div class="card-inner">
                         <div class="card-content">
                             <div>
-                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30">03</div>
-                                <h3 class="text-3xl font-bold">CLIFF RETREAT</h3>
-                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest">Reykjavik, Iceland</p>
+                                <div class="text-5xl display mb-2 text-[var(--c-bg)] opacity-30" style="font-weight:300;">03</div>
+                                <h3 class="text-3xl font-bold" style="font-weight:300;">CLIFF RETREAT</h3>
+                                <p class="text-sm mt-4 opacity-70 uppercase tracking-widest" style="font-weight:300;">Reykjavik, Iceland</p>
                             </div>
-                            <div class="text-gray-400 font-light">
+                            <div class="text-gray-400 font-light" style="font-weight:300;">
                                 A signature residence suspended over Icelandic cliffs, merging glass, steel, and the dramatic landscape.
                             </div>
-                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors">View Project</button>
+                            <button class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors" style="font-weight:300;">View Project</button>
                         </div>
                         <div class="card-img-wrap">
                             <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/aa5ed4de-1a7e-4bb7-b0ea-1a4c511663df_1600w.webp" class="card-img object-cover w-full h-auto" alt="Project 3">
@@ -298,8 +400,8 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
 
         <!-- FINAL SECTION (Replaces "Scroll to Reveal") -->
         <section class="py-40 bg-[#E3E1DC] text-center flex flex-col items-center justify-center relative z-10">
-            <h2 class="display text-3xl md:text-5xl mb-8">MANNING ELLIOTT</h2>
-            <div class="max-w-xl text-gray-600 font-light mb-12 leading-relaxed">
+            <h2 class="display text-3xl md:text-5xl mb-8" style="font-weight:300;">WROOT DESIGN</h2>
+            <div class="max-w-xl text-gray-600 font-light mb-12 leading-relaxed" style="font-weight:300;">
                 Exceptional architecture for exceptional individuals, balancing timeless aesthetics and individual lifestyles.
             </div>
             <div class="h-16 w-px bg-black/20"></div>
@@ -309,10 +411,10 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
         <section id="work-section-anchor"></section>
         <!-- Added Contact section for scroll target -->
         <section id="contact" class="py-40 bg-[#f7f6f3] text-center flex flex-col items-center justify-center relative z-10">
-            <h2 class="display text-3xl md:text-5xl mb-8">Contact Us</h2>
-            <div class="max-w-xl text-gray-600 font-light mb-12 leading-relaxed">
+            <h2 class="display text-3xl md:text-5xl mb-8" style="font-weight:300;">Contact Us</h2>
+            <div class="max-w-xl text-gray-600 font-light mb-12 leading-relaxed" style="font-weight:300;">
                 Please reach out for collaborations or any queries.<br>
-                <a href="mailto:studio@manningelliott.com" class="underline text-[var(--c-accent)]">studio@manningelliott.com</a>
+                <a href="mailto:info@wrootdesign.co.uk" class="underline text-[var(--c-accent)]">info@wrootdesign.co.uk</a>
             </div>
         </section>
     </div> 
@@ -321,17 +423,17 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
     <!-- FOOTER (FIXED BEHIND) -->
     <footer class="footer-sticky">
         <div class="relative z-10 text-center">
-            <div class="text-xs uppercase tracking-[0.3em] mb-4 text-gray-500">Have a project?</div>
-            <a href="mailto:studio@manningelliott.com" class="display text-[8vw] leading-none hover:text-gray-400 transition-colors">
+            <div class="text-xs uppercase tracking-[0.3em] mb-4 text-gray-500" style="font-weight:300;">Have a project?</div>
+            <a href="mailto:info@wrootdesign.co.uk" class="display text-[8vw] leading-none hover:text-gray-400 transition-colors" style="font-weight:300;">
                 LET'S TALK
             </a>
-            <div class="flex justify-center gap-8 mt-12 text-sm uppercase tracking-widest text-gray-400">
+            <div class="flex justify-center gap-8 mt-12 text-sm uppercase tracking-widest text-gray-400" style="font-weight:300;">
                 <a href="#" class="hover:text-white">Instagram</a>
                 <a href="#" class="hover:text-white">LinkedIn</a>
                 <a href="#" class="hover:text-white">Behance</a>
             </div>
-            <div class="mt-20 text-[10px] text-gray-700">
-                © 2025 MANNING ELLIOTT PARTNERSHIP
+            <div class="mt-20 text-[10px] text-gray-700" style="font-weight:300;">
+                The Architecture Landing, 10-12 Princes St, Perth PH2 8NG
             </div>
         </div>
         <!-- Footer Background Image -->
@@ -460,7 +562,6 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
             // --- NAV SMOOTH SCROLL ---
             // Utility function for offset if needed
             function getOffsetTop(el) {
-                // Account for the fixed nav height (p-8 = 2rem = 32px padding on top/bottom), total ~64px, nav has font etc, use 96px for safety.
                 const nav = document.querySelector('nav');
                 const navHeight = nav ? nav.offsetHeight : 0;
                 const rect = el.getBoundingClientRect();
@@ -491,23 +592,12 @@ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
                     if (href && href.startsWith('#')) {
                         e.preventDefault();
                         const id = href.replace('#', '');
-
-                        // If Work: can target work section directly
                         smoothScrollToId(id);
-
-                        // For legacy anchors (e.g. work-section-anchor) as in extra section at end: not needed
                     }
                 });
             });
 
-            // Also handle the Home nav (logo)
-            const homeLink = document.querySelector('.home-link');
-            if (homeLink) {
-                homeLink.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    smoothScrollToId('home');
-                });
-            }
+            // There is no logo in nav now, so "Home" nav is not needed
         }
     </script>
 
